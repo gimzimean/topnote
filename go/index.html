@@ -112,6 +112,7 @@ html.ios-inapp .cta{margin-top:26px}
 html.ios-inapp #waitMsg{font-size:15px;color:var(--ink);font-weight:700;margin-bottom:4px}
 html.ios-inapp a.main{font-size:19px;padding:20px;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.invband{margin:4px 0 14px;padding:14px 16px;border:1.5px solid #7a1838;border-radius:14px;background:#fff;text-align:center}.invband b{display:block;font-size:19px;color:#1f1418}.invband span{display:block;margin-top:6px;font-size:14px;color:#1f1418}.invband em{font-style:normal;font-weight:900;letter-spacing:2px;color:#7a1838;font-size:17px}.invband small{display:block;margin-top:3px;font-size:12px;color:#6f655c}
 #code{max-width:460px;margin:0 auto;background:var(--cream);min-height:100vh;padding:80px 24px;text-align:center}
 #code h1{font-family:"Noto Serif KR",Georgia,serif;font-size:28px;margin:0 0 24px}
 </style>
@@ -172,6 +173,18 @@ ttq.page();
 </script>
 <script>
 (function(){var g=window.__go; if(!(g&&g.code))return;
+  // 친구 초대 링크는 소개 화면 그대로 + 맨 위 초대장 띠(2026-12-05 대표 「열었을 때 통화·사진·번호 설명은 있어야지」).
+  // 스토어 버튼을 누르면 코드를 복사한 뒤 스토어로(앱이 가입 때 코드를 읽는다).
+  if(g.kind==='friend'){
+    var top=document.querySelector('#wait .top');
+    var band=document.createElement('div'); band.className='invband';
+    band.innerHTML='<b class="serif">비트 초대장이 왔어요</b><span>초대 코드 <em>'+g.code+'</em></span><small>가입할 때 이 코드를 넣으면 둘 다 한 달 회원권</small>';
+    top.parentNode.insertBefore(band, top.nextSibling);
+    var wm=document.getElementById('waitMsg'); if(wm) wm.hidden=true;
+    var ft='topnote-friend:'+g.code;
+    ['aMain','aOther'].forEach(function(id){var el=document.getElementById(id); el.addEventListener('click',function(e){e.preventDefault(); var href=el.href; var go=function(){location.href=href}; try{navigator.clipboard.writeText(ft).then(go,go);}catch(x){go();}});});
+    return;
+  }
   document.getElementById('wait').hidden=true; document.getElementById('code').hidden=false;
   if(g.kind==='invite'||g.kind==='friend') document.getElementById('ttl').textContent='비트 초대장이 왔어요';
   // 앱이 이미 있으면 앱을 바로 열어 같은 방에 앉힌다(2026-11-16 대표 「들어가자마자 자동 예약」).
