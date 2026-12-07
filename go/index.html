@@ -149,7 +149,7 @@ ttq.page();
   <p class="note">연락처에 있는 사람과는 서로 연결되지 않아요.</p>
   <div class="cta">
     <p id="waitMsg">스토어로 가는 중이에요. 안 열리면 눌러 주세요.</p>
-    <a id="aMain" class="main" href="https://apps.apple.com/kr/app/id6813747102">App Store에서 받기</a>
+    <a id="aMain" class="main" href="https://apps.apple.com/kr/app/id6813747102">심사 신청하기</a>
     <a id="aOther" class="main" href="https://play.google.com/store/apps/details?id=com.topnote.app">Google Play에서 받기</a>
   </div>
   <div class="foot">몬타나 주식회사 · 만 19세 이상</div>
@@ -159,14 +159,14 @@ ttq.page();
 <script>
 // 저절로 안 넘어가면 누를 단추: 폰에 맞는 스토어를 위로, 안드로이드는 플레이 앱으로(설치 referrer 그대로).
 (function(){var g=window.__go; if(!g)return; var a=document.getElementById('aMain'), b=document.getElementById('aOther');
-  if(g.pc){ a.href=g.apple; a.textContent='App Store에서 받기'; a.className='main'; b.href=g.play; b.textContent='Google Play에서 받기'; b.className='main';
+  if(g.pc){ a.href=g.apple; a.textContent='심사 신청하기'; a.className='main'; b.href=g.play; b.textContent='Google Play에서 받기'; b.className='main';
     var w=document.getElementById('waitMsg'); if(w) w.hidden=true; return; }
   // 큰 단추 = 이 폰의 스토어, 작은 단추 = 다른 폰 스토어.
   if(g.ios){ a.href=g.apple; b.href=g.play; } else { a.href=g.play; b.href=g.apple; }
   // 폰도 PC와 똑같은 두 버튼(2026-11-22 대표 「이 그대로」): 이 폰의 스토어가 위.
-  a.textContent=g.ios?'App Store에서 받기':'Google Play에서 받기'; b.textContent=g.ios?'Google Play에서 받기':'App Store에서 받기'; b.className='main';
+  a.textContent='심사 신청하기'; b.textContent=g.ios?'Google Play에서 받기':'App Store에서 받기'; b.className='main';
   if(new URLSearchParams(location.search).get('land')==='1'){ var wm=document.getElementById('waitMsg'); if(wm) wm.hidden=true; }
-  if(/ios-inapp/.test(document.documentElement.className)){ a.textContent='App Store에서 무료로 받기'; var w=document.getElementById('waitMsg'); if(w) w.textContent='아래 버튼을 누르면 앱스토어가 열려요.'; }
+  if(/ios-inapp/.test(document.documentElement.className)){ a.textContent='심사 신청하기'; var w=document.getElementById('waitMsg'); if(w) w.textContent='아래 버튼을 누르면 앱스토어가 열려요.'; }
   // 버튼은 market:// 대신 https 플레이 주소: 앱 안 브라우저가 market:// 를 막아 버튼까지 안 눌리던 문제(2026-10-30). 안드로이드는 이 주소를 플레이 앱으로 연다.
   a.addEventListener('click',function(){g.step&&g.step('tap')}); b.addEventListener('click',function(){g.step&&g.step('tap')});
 })();
