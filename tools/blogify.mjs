@@ -39,6 +39,7 @@ function catOf(slug, title = '') {
 
 const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 function theme(slug, title = '') {
+  if (/^new-year/.test(slug)) return 'call'; // 새해 글엔 크리스마스 사진·설명을 안 쓴다
   const s = slug + ' ' + title;
   if (/christmas|solkeu|pepero|크리스마스|솔크|빼빼로|연말/.test(s)) return 'xmas';
   if (/rotation|로테이션/.test(s)) return 'rot';
